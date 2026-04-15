@@ -1,0 +1,20 @@
+// Como se VE
+
+// Aqui empezamos a configurar todo, esta es la raiz
+root = true
+
+// Aqui se aplican las reglas a todos los archivos
+[*]
+// Aqui se especifica el tipo de codificacion, identacion, iconos, etc.
+charset = utf-8
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+
+[*.js]
+quote_type = single
+
+// Markdown = documentos
+[*.md]
+max_line_length = off
+trim_trailing_whitespace = false

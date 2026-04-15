@@ -1,0 +1,17 @@
+// Como se escribe
+
+{
+    "parserOptions": {
+        "ecmaVersion": 2018,
+    },
+    // Evita que se muestren errores por usar sintaxis moderna de JavaScript
+    "extends": ["eslint:recommended","prettier"],
+    "env":{
+        "es6": true,
+        "node": true,
+        "jest": true
+    },
+    "rules": {
+        "no-console": "warn"
+    }
+}
