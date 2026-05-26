@@ -5,11 +5,41 @@ const UsersService = require("../services/usersService");
 const router = express.Router();
 const service = new UsersService();
 
+/**
+ * @swagger
+ * /users:
+ *   get:
+ *     tags:
+ *       - Users
+ *     summary: Obtener todos los usuarios
+ *     responses:
+ *       200:
+ *         description: Lista de usuarios
+ */
 router.get("/", (req, res) => {
     const users = service.getAll();
     res.json(users);
 });
 
+/**
+ * @swagger
+ * /users/{id}:
+ *   get:
+ *     tags:
+ *       - Users
+ *     summary: Obtener un usuario por ID
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *     responses:
+ *       200:
+ *         description: Usuario encontrado
+ *       404:
+ *         description: Usuario no encontrado
+ */
 router.get("/:id", (req, res) => {
     try {
         const { id } = req.params;
@@ -20,6 +50,30 @@ router.get("/:id", (req, res) => {
     }
 });
 
+/**
+ * @swagger
+ * /users:
+ *   post:
+ *     tags:
+ *       - Users
+ *     summary: Crear un usuario
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               name:
+ *                 type: string
+ *               username:
+ *                 type: string
+ *               password:
+ *                 type: string
+ *     responses:
+ *       201:
+ *         description: Usuario creado
+ */
 router.post("/", (req, res) => {
     try {
         const body = req.body;
@@ -33,6 +87,38 @@ router.post("/", (req, res) => {
     }
 });
 
+/**
+ * @swagger
+ * /users/{id}:
+ *   patch:
+ *     tags:
+ *       - Users
+ *     summary: Actualizar un usuario
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               name:
+ *                 type: string
+ *               username:
+ *                 type: string
+ *               password:
+ *                 type: string
+ *     responses:
+ *       200:
+ *         description: Usuario actualizado
+ *       404:
+ *         description: Usuario no encontrado
+ */
 router.patch("/:id", (req, res) => {
     try {
         const { id } = req.params;
@@ -50,6 +136,25 @@ router.patch("/:id", (req, res) => {
     }
 });
 
+/**
+ * @swagger
+ * /users/{id}:
+ *   delete:
+ *     tags:
+ *       - Users
+ *     summary: Eliminar un usuario
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *     responses:
+ *       200:
+ *         description: Usuario eliminado
+ *       404:
+ *         description: Usuario no encontrado
+ */
 router.delete("/:id", (req, res) => {
     try {
         const { id } = req.params;

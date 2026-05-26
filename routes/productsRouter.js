@@ -4,11 +4,41 @@ const ProductsService = require("../services/productsService");
 const router = express.Router();
 const service = new ProductsService();
 
+/**
+ * @swagger
+ * /products:
+ *   get:
+ *     tags:
+ *       - Products
+ *     summary: Obtener todos los productos
+ *     responses:
+ *       200:
+ *         description: Lista de productos
+ */
 router.get("/", (req, res) => {
     const products = service.getAll();
     res.json(products);
 });
 
+/**
+ * @swagger
+ * /products/byCategory/{categoryId}:
+ *   get:
+ *     tags:
+ *       - Products
+ *     summary: Obtener productos por categoría
+ *     parameters:
+ *       - in: path
+ *         name: categoryId
+ *         required: true
+ *         schema:
+ *           type: integer
+ *     responses:
+ *       200:
+ *         description: Productos encontrados
+ *       400:
+ *         description: categoryId no existe
+ */
 router.get("/byCategory/:categoryId", (req, res) => {
     try {
         const { categoryId } = req.params;
@@ -19,6 +49,25 @@ router.get("/byCategory/:categoryId", (req, res) => {
     }
 });
 
+/**
+ * @swagger
+ * /products/byBrand/{brandId}:
+ *   get:
+ *     tags:
+ *       - Products
+ *     summary: Obtener productos por marca
+ *     parameters:
+ *       - in: path
+ *         name: brandId
+ *         required: true
+ *         schema:
+ *           type: integer
+ *     responses:
+ *       200:
+ *         description: Productos encontrados
+ *       400:
+ *         description: brandId no existe
+ */
 router.get("/byBrand/:brandId", (req, res) => {
     try {
         const { brandId } = req.params;
@@ -29,6 +78,25 @@ router.get("/byBrand/:brandId", (req, res) => {
     }
 });
 
+/**
+ * @swagger
+ * /products/{id}:
+ *   get:
+ *     tags:
+ *       - Products
+ *     summary: Obtener un producto por ID
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *     responses:
+ *       200:
+ *         description: Producto encontrado
+ *       404:
+ *         description: Producto no encontrado
+ */
 router.get("/:id", (req, res) => {
     try {
         const { id } = req.params;
@@ -39,6 +107,38 @@ router.get("/:id", (req, res) => {
     }
 });
 
+/**
+ * @swagger
+ * /products:
+ *   post:
+ *     tags:
+ *       - Products
+ *     summary: Crear un producto
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               image:
+ *                 type: string
+ *               productName:
+ *                 type: string
+ *               description:
+ *                 type: string
+ *               price:
+ *                 type: number
+ *               stock:
+ *                 type: integer
+ *               categoryId:
+ *                 type: integer
+ *               brandId:
+ *                 type: integer
+ *     responses:
+ *       201:
+ *         description: Producto creado
+ */
 router.post("/", (req, res) => {
     try {
         const body = req.body;
@@ -52,6 +152,46 @@ router.post("/", (req, res) => {
     }
 });
 
+/**
+ * @swagger
+ * /products/{id}:
+ *   patch:
+ *     tags:
+ *       - Products
+ *     summary: Actualizar un producto
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               image:
+ *                 type: string
+ *               productName:
+ *                 type: string
+ *               description:
+ *                 type: string
+ *               price:
+ *                 type: number
+ *               stock:
+ *                 type: integer
+ *               categoryId:
+ *                 type: integer
+ *               brandId:
+ *                 type: integer
+ *     responses:
+ *       200:
+ *         description: Producto actualizado
+ *       404:
+ *         description: Producto no encontrado
+ */
 router.patch("/:id", (req, res) => {
     try {
         const { id } = req.params;
@@ -69,6 +209,25 @@ router.patch("/:id", (req, res) => {
     }
 });
 
+/**
+ * @swagger
+ * /products/{id}:
+ *   delete:
+ *     tags:
+ *       - Products
+ *     summary: Eliminar un producto
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *     responses:
+ *       200:
+ *         description: Producto eliminado
+ *       404:
+ *         description: Producto no encontrado
+ */
 router.delete("/:id", (req, res) => {
     try {
         const { id } = req.params;

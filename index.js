@@ -1,5 +1,6 @@
 const express = require("express");
 const routerApi = require("./routes/rutas");
+const setupSwagger = require("./swagger");
 
 // se crea la aplicacion 
 const app = express();
@@ -14,6 +15,7 @@ app.get("/", (req, res) => {
 // se conectan al router general
 // es coimo decir "rutas.js, toma mi servidor y agrégale rutas"
 routerApi(app);
+setupSwagger(app);
 
 app.listen(port, () => {
     console.log(`Servidor corriendo en http://localhost:${port}`);
